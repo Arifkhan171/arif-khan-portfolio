@@ -44,7 +44,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate -mt-header overflow-hidden pt-[calc(var(--spacing-header)+1.5rem)] lg:pt-[calc(var(--spacing-header)+1rem)]"
     >
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10" />
+      <div
+        aria-hidden="true"
+        className="hero-glow pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      />
       <Container>
         <m.div
           variants={heroStagger}

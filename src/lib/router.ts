@@ -13,6 +13,17 @@ export const getNavType = (): NavType => navType;
 export const savedScrollY = () => (history.state as EntryState)?.scrollY;
 export const cameFrom = () => (history.state as EntryState)?.from;
 
+/** The element the URL #hash points to, if it is in the DOM. */
+export function hashTarget(): HTMLElement | null {
+  let id = location.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // A malformed hash (e.g. "#%E0") must not crash the page; use it as is.
+  }
+  return id ? document.getElementById(id) : null;
+}
+
 /**
  * "/" is home. "/projects/neuroai" is a project; "/projects" and "/projects/" are a project with id ""
  * (not found). Any other path is not found.

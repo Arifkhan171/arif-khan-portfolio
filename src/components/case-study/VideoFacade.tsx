@@ -33,7 +33,7 @@ export function VideoFacade({ video, poster }: { video: ProjectVideo; poster?: P
               aria-label={`Play demo video: ${video.title}`}
               className="group absolute inset-0 flex size-full items-center justify-center focus-visible:outline-offset-[-4px]"
             >
-              {/* The whole screenshot, uncropped, on the frame colour (the player stays 16:9). */}
+              {/* Fills the 16:9 player (no empty band); wide screenshots lose a little at the sides, never the top. */}
               {poster && (
                 <img
                   src={poster.src}
@@ -42,7 +42,7 @@ export function VideoFacade({ video, poster }: { video: ProjectVideo; poster?: P
                   height={poster.height}
                   decoding="async"
                   fetchPriority="high"
-                  className="absolute inset-0 size-full object-contain transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.02]"
+                  className="absolute inset-0 size-full object-cover object-left-top transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.02]"
                 />
               )}
               <span

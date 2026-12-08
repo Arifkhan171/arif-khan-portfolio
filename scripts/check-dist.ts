@@ -11,9 +11,10 @@ import { getFeaturedProjects } from "../src/lib/projects.ts";
 
 /**
  * Main JS budget in kB gzip (Spec 10). Raise it only on purpose. This script measures plain gzip, which
- * is about 0.9 % below the number "vite build" prints: 102.5 here = the 103.5 kB approved in the Spec 12 plan review.
+ * is about 0.9 % below the number "vite build" prints. 102.5 (Spec 12 plan review) raised to 103.0 in Spec 15 for
+ * the longer UOLI text only (content.ts is in the main bundle), not for new code.
  */
-const MAIN_JS_BUDGET_KB = 102.5;
+const MAIN_JS_BUDGET_KB = 103.0;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");

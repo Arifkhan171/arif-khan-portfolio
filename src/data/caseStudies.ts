@@ -6,32 +6,29 @@ import type { CaseStudyDetails } from "../types/content.ts";
 
 export const caseStudies: Readonly<Record<string, CaseStudyDetails>> = {
   "uoli-ai-assistant": {
-    status: "In production",
+    status: "Built, awaiting university deployment",
     definitions: {
-      "documents indexed": "University pages and files the assistant can search.",
-      "specialized pipelines":
-        "Separate agents for admissions, scheduling, academic support, FAQ and more.",
-      "departments served": "University departments whose questions the assistant answers.",
-      "RAGAS faithfulness": "Share of the answer's claims supported by the retrieved documents.",
-      "answer relevancy": "How directly the answer addresses the question.",
-      "context recall": "Share of the needed facts that retrieval actually found.",
+      "text chunks indexed": "Pieces of university pages and files that the assistant can search.",
+      languages: "English, Urdu and Roman Urdu (Urdu written in Latin letters).",
+      "admin dashboard pages":
+        "Admin-only pages for latency, cost, reliability, votes, usage, settings and reports.",
     },
     decisions: [
       {
-        title: "One supervisor, six specialized pipelines",
-        why: "Admissions, fees, timetables and policies live in different documents and need different prompts. Separate pipelines can be tested and improved one at a time without breaking the others, and the supervisor only has to decide where each question goes.",
+        title: "One router, specialized helpers",
+        why: "Admissions, fees, faculty and campus questions live in different pages and need different prompts. Separate helpers can be tested and improved one at a time without breaking the others, and the router only has to decide where each question goes.",
       },
       {
         title: "Hybrid search with re-ranking",
         why: "Students ask with exact names, course codes and fee terms that vector search alone can miss. BM25 catches the exact words, vector search catches the meaning, and a Cross-Encoder re-ranks the combined results so only the best passages reach the model.",
       },
       {
-        title: "Measure every change before release",
-        why: "Each change runs through RAGAS and DeepEval and every LLM call is traced in LangSmith, so an improvement is a measured number, not a feeling.",
+        title: "Our own tracing instead of LangSmith",
+        why: "Every answer passes the same steps, from the cache to the support check. Timing and logging each step ourselves lets the admin dashboard show latency, cost and failures for each step and each language.",
       },
     ],
     improvements: [
-      "Show the source document under each answer, so students can check it themselves.",
+      "Turn the source labels under each answer into links to the original university page.",
       "Build a larger test set from real student questions, so evaluation covers more edge cases.",
     ],
   },

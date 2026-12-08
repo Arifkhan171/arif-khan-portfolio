@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { m } from "motion/react";
 import { content } from "@/data/content";
 import { caseStudies } from "@/data/caseStudies";
@@ -10,7 +10,7 @@ import { formatPeriod } from "@/lib/format";
 import { projectMeta } from "@/lib/meta";
 import { setPageMeta } from "@/lib/pageMeta";
 import { projectCover, projectPath } from "@/lib/projects";
-import { getNavType } from "@/lib/router";
+import { getNavType, hashTarget } from "@/lib/router";
 import { Badge } from "@/components/ui/Badge";
 import { cardBase, cardLink } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -46,6 +46,12 @@ export function CaseStudy({ project, next }: CaseStudyProps) {
   if (details?.status) glance.push(["Status", details.status]);
   // Screenshots start downloading after the window "load" event, so they do not slow the first screen.
   const pageLoaded = useWindowLoaded();
+
+  // The page arrives after App's scroll effect (lazy chunk), so a "#demo" link is resolved here, once.
+  // Back/Forward keep the saved scroll position.
+  useLayoutEffect(() => {
+    if (getNavType() !== "pop") hashTarget()?.scrollIntoView({ behavior: "instant" });
+  }, [project]);
 
   useEffect(() => {
     setPageMeta(projectMeta(content, project));

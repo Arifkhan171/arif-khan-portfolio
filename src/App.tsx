@@ -3,7 +3,7 @@ import { content } from "@/data/content";
 import { homeMeta } from "@/lib/meta";
 import { setPageMeta } from "@/lib/pageMeta";
 import { withReload } from "@/lib/chunkRecovery";
-import { getNavType, parseRoute, savedScrollY, usePathname } from "@/lib/router";
+import { getNavType, hashTarget, parseRoute, savedScrollY, usePathname } from "@/lib/router";
 import { loadCaseStudy } from "@/pages/loadCaseStudy";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { ErrorScreen } from "@/components/layout/ErrorScreen";
@@ -67,13 +67,8 @@ export default function App() {
       if (y !== undefined) window.scrollTo({ top: y, behavior: "instant" });
       return;
     }
-    let id = window.location.hash.slice(1);
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-      // A malformed hash (e.g. "#%E0") must not crash the page; use it as is.
-    }
-    const target = id ? document.getElementById(id) : null;
+    // A lazy case study is not in the DOM yet: it scrolls to its own #hash when it renders.
+    const target = hashTarget();
     if (target) target.scrollIntoView({ behavior: "instant" });
     else if (getNavType() === "push") window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
