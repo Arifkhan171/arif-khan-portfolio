@@ -180,7 +180,7 @@ export const content = {
         },
       ],
       coverIndex: 0,
-      video: { youtubeId: "YpSCygFuMA8", title: "UOLI AI Assistant demo" },
+      video: { youtubeId: "VaxwXmEwHWs", title: "UOLI AI Assistant demo" },
       repo: {
         visibility: "private",
         note: "Private university project. Code walkthrough available on request.",
