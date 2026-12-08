@@ -28,21 +28,25 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---- Color tokens (palette "Lab notebook"). Light = :root, dark = .dark. Keep `background` in sync with theme-color in index.html and src/lib/theme.ts. ---- */
+/* ---- Color tokens (palette "Copper and teal"): copper `accent` for everything you act on, teal `detail` for small
+   technical marks. Light = :root, dark = .dark. Keep `background` in sync with theme-color in index.html,
+   src/lib/theme.ts and scripts/check-dist.ts. ---- */
 :root {
   color-scheme: light;
-  --background: #fafaf7;
+  --background: #fbf8f3;
   --surface: #ffffff;
-  --surface-muted: #f2f1ec;
-  --border: #e3e1da;
+  --surface-muted: #f4eee5;
+  --border: #e6ded1;
   --border-hover: color-mix(in oklab, var(--muted) 40%, var(--border));
-  --foreground: #16181b;
-  --muted: #5a5f67;
-  --accent: #0d7064;
-  --accent-hover: #0b5e54;
+  --foreground: #1c1815;
+  --muted: #645a50;
+  --accent: #a8481f;
+  --accent-hover: #8e3b18;
   --accent-foreground: #ffffff;
-  --accent-soft: #e2f0ec;
-  --ring: #0d7064;
+  --accent-soft: #f8e8de;
+  --ring: #a8481f;
+  --detail: #0d7064;
+  --detail-soft: #e2f0ec;
   --selection-mix: 22%;
   /* Cards rest with a border only; the raised shadow is for hovered link cards. */
   --shadow-soft-value: 0 0 #0000;
@@ -53,18 +57,20 @@
 
 .dark {
   color-scheme: dark;
-  --background: #0e1012;
-  --surface: #15191c;
-  --surface-muted: #1c2125;
-  --border: #2a3036;
-  --border-hover: #3a4148;
-  --foreground: #eceeef;
-  --muted: #9aa1a9;
-  --accent: #4ccfbb;
-  --accent-hover: #6edccb;
-  --accent-foreground: #05201c;
-  --accent-soft: #123029;
-  --ring: #4ccfbb;
+  --background: #12100e;
+  --surface: #1a1714;
+  --surface-muted: #231f1b;
+  --border: #332d27;
+  --border-hover: #453d35;
+  --foreground: #f0ece6;
+  --muted: #aba197;
+  --accent: #f0955f;
+  --accent-hover: #f5ae83;
+  --accent-foreground: #2a1205;
+  --accent-soft: #3a2216;
+  --ring: #f0955f;
+  --detail: #4ccfbb;
+  --detail-soft: #123029;
   --selection-mix: 35%;
   /* Drop shadows do not show on near-black: a top highlight only, never a colored glow. */
   --shadow-soft-value: inset 0 1px 0 rgb(255 255 255 / 0.04);
@@ -146,6 +152,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
   --color-ring: var(--ring);
+  --color-detail: var(--detail);
+  --color-detail-soft: var(--detail-soft);
   --shadow-soft: var(--shadow-soft-value);
   --shadow-raised: var(--shadow-raised-value);
   --shadow-trace: var(--shadow-trace-value);

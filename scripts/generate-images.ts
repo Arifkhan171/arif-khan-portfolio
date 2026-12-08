@@ -97,7 +97,11 @@ h1{margin-top:64px;font-size:88px;font-weight:650;letter-spacing:-.04em;line-hei
 shoot("og", ogHtml, 1200, 630, join(root, "public/og/og-default.png"));
 
 // ---- Icons: public/favicon.svg is written from the initials of the profile name ----
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0d7064"/><text x="32" y="43" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">${esc(initials(profile.name))}</text></svg>
+// Copper square = the light `--accent` token (white initials on it: 5.81:1).
+const lightTokens = /:root \{([\s\S]*?)\n\}/.exec(css)?.[1];
+const brand = lightTokens && /--accent:\s*(#[0-9a-f]{6})/i.exec(lightTokens)?.[1];
+if (!brand) throw new Error("Could not find --accent in the :root block of src/styles/index.css");
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="${brand}"/><text x="32" y="43" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">${esc(initials(profile.name))}</text></svg>
 `;
 writeFileSync(join(root, "public/favicon.svg"), svg);
 const iconPage = (markup: string, size: number): string =>

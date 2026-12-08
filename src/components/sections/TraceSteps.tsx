@@ -44,13 +44,13 @@ export function TraceSteps({
             <m.span
               aria-hidden="true"
               variants={v(drawLine)}
-              className="absolute top-[0.678rem] bottom-0 left-[4.5px] w-px origin-top bg-accent"
+              className="absolute top-[0.678rem] bottom-0 left-[4.5px] w-px origin-top bg-detail"
             />
           )}
           <m.span
             aria-hidden="true"
             variants={v(fadeStep)}
-            className="relative z-10 mt-[0.3656rem] size-2.5 rounded-full border-[1.5px] border-accent bg-surface"
+            className="relative z-10 mt-[0.3656rem] size-2.5 rounded-full border-[1.5px] border-detail bg-surface"
           />
           <m.span variants={v(fadeStep)} className="text-small text-foreground">
             {step}

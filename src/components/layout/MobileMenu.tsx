@@ -62,7 +62,7 @@ function Panel({ panelRef, active, onNavigate }: Omit<MobileMenuProps, "open">) 
                 className={cn(
                   "relative flex h-12 items-center rounded-md px-3 text-body text-foreground transition-colors hover:bg-surface-muted",
                   active === item.id &&
-                    "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-accent",
+                    "before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-detail",
                 )}
               >
                 {item.label}

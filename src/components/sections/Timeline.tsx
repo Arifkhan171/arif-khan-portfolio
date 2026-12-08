@@ -12,7 +12,7 @@ type TimelineProps = {
 
 /**
  * Year-by-year path: a vertical list on phones and tablets, one horizontal row of points from
- * 1280 px. Only the last point (today) is filled with the accent.
+ * 1280 px. Only the last point (today) is filled with the detail color.
  */
 export function Timeline({ items, title, className }: TimelineProps) {
   const { staggerItem } = useMotionPresets();
@@ -46,7 +46,7 @@ export function Timeline({ items, title, className }: TimelineProps) {
                 aria-hidden="true"
                 className={cn(
                   "mt-1.5 size-3 rounded-full border-2 xl:mt-2 xl:block",
-                  last ? "border-accent bg-accent" : "border-border bg-surface",
+                  last ? "border-detail bg-detail" : "border-border bg-surface",
                 )}
               />
               <span className="xl:mt-3 xl:block">

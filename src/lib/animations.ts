@@ -1,16 +1,10 @@
 import { useReducedMotion, type HTMLMotionProps, type Variants } from "motion/react";
+import { getNavType } from "@/lib/router";
 
 /** Durations in seconds. Nothing in the site is longer than `slow`, except the one-time hero line `draw`. */
 export const duration = { fast: 0.15, base: 0.3, reveal: 0.4, slow: 0.5, draw: 0.6 } as const;
 /** The one ease-out curve. Same as `--ease-out` in src/styles/index.css. */
 export const easeOut = [0.22, 1, 0.36, 1] as const;
-
-/** Simple fade-in on mount. Spread onto an `m.*` element. */
-export const fadeIn: Pick<HTMLMotionProps<"div">, "initial" | "animate" | "transition"> = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: duration.slow, ease: easeOut },
-};
 
 /** Fade in while moving up 8 px (reveals take 400 ms). Use as `variants` (states: hidden, visible). */
 export const fadeUp: Variants = {
@@ -52,6 +46,12 @@ const fadeOnly: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: duration.base, ease: easeOut } },
 };
+/** Page change: the new page fades in. Never on the first load (LCP) and never with reduced motion. */
+const pageFadeIn: Pick<HTMLMotionProps<"div">, "initial" | "animate" | "transition"> = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: duration.fast, ease: easeOut },
+};
 const dropDownFade: Variants = {
   hidden: { opacity: 0, transition: { duration: duration.fast, ease: easeOut } },
   visible: { opacity: 1, transition: { duration: duration.fast, ease: easeOut } },
@@ -68,5 +68,6 @@ export function useMotionPresets() {
     fadeUp: reduced ? fadeOnly : fadeUp,
     staggerItem: reduced ? fadeOnly : staggerItem,
     dropDown: reduced ? dropDownFade : dropDown,
+    pageFade: reduced || getNavType() === "load" ? {} : pageFadeIn,
   };
 }

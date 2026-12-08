@@ -56,9 +56,9 @@ export function Hero() {
               <Badge className="gap-2 border border-border bg-surface pr-3 pl-2.5">
                 <span
                   aria-hidden="true"
-                  className="flex size-3 items-center justify-center rounded-full bg-accent-soft"
+                  className="flex size-3 items-center justify-center rounded-full bg-detail-soft"
                 >
-                  <span className="size-2 rounded-full bg-accent motion-safe:animate-pulse" />
+                  <span className="size-2 rounded-full bg-detail motion-safe:animate-pulse" />
                 </span>
                 {profile.availability}
               </Badge>

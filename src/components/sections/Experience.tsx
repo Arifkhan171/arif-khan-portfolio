@@ -36,10 +36,10 @@ export function Experience() {
                 </div>
                 <p className="flex shrink-0 items-center gap-3 md:h-[1.8rem]">
                   {job.period.end === "present" && (
-                    <Badge tone="accent" className="gap-1.5">
+                    <Badge tone="detail" className="gap-1.5">
                       <span
                         aria-hidden="true"
-                        className="size-1.5 rounded-full bg-accent motion-safe:animate-pulse"
+                        className="size-1.5 rounded-full bg-detail motion-safe:animate-pulse"
                       />
                       Current
                     </Badge>

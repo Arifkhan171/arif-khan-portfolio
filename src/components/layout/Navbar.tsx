@@ -99,7 +99,7 @@ export function Navbar({ scrolled }: { scrolled: boolean }) {
                         className={cn(
                           "inline-flex h-9 items-center rounded-md px-3 text-small text-muted transition-colors hover:bg-surface-muted hover:text-foreground",
                           isActive &&
-                            "text-foreground underline decoration-accent decoration-2 underline-offset-8",
+                            "text-foreground underline decoration-detail decoration-2 underline-offset-8",
                         )}
                       >
                         {item.label}

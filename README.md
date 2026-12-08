@@ -106,18 +106,20 @@ CV:
 
 Tokens live in `src/styles/index.css`: `:root` = light values, `.dark` = dark values, `@theme` = type scale, layout, radius.
 
-| Color class         | Use                                    |
-| ------------------- | -------------------------------------- |
-| `background`        | Page background                        |
-| `surface`           | Cards, panels                          |
-| `surface-muted`     | Subtle fills (badges, hover)           |
-| `border`            | Dividers and card borders              |
-| `foreground`        | Main text                              |
-| `muted`             | Secondary text                         |
-| `accent`            | Links, primary buttons, highlights     |
-| `accent-foreground` | Text on `accent`                       |
-| `accent-soft`       | Light accent background (metric chips) |
-| `ring`              | Keyboard focus outline                 |
+| Color class         | Use                                                                            |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `background`        | Page background                                                                |
+| `surface`           | Cards, panels                                                                  |
+| `surface-muted`     | Subtle fills (badges, hover)                                                   |
+| `border`            | Dividers and card borders                                                      |
+| `foreground`        | Main text                                                                      |
+| `muted`             | Secondary text                                                                 |
+| `accent`            | Links, primary buttons, focus ring                                             |
+| `accent-foreground` | Text on `accent`                                                               |
+| `accent-soft`       | Spare tint (no component uses it now)                                          |
+| `detail`            | Small technical marks: trace line, status dots, pipeline numbers, progress bar |
+| `detail-soft`       | Tint behind `detail` text                                                      |
+| `ring`              | Keyboard focus outline                                                         |
 
 - **Use tokens, never raw colors.** Tailwind's default palette is switched off (`bg-zinc-900` does not exist). Never use `dark:` for colors; tokens switch by themselves.
 - Type classes: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-body`, `text-small`, `text-caption`. Metric numbers: `font-mono tabular-nums`.

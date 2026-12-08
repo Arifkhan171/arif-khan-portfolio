@@ -42,7 +42,7 @@ export function VideoFacade({ video, poster }: { video: ProjectVideo; poster?: P
                   height={poster.height}
                   decoding="async"
                   fetchPriority="high"
-                  className="absolute inset-0 size-full object-contain"
+                  className="absolute inset-0 size-full object-contain transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.02]"
                 />
               )}
               <span

@@ -58,7 +58,7 @@ export function SystemTrace({ projects }: { projects: readonly Project[] }) {
               className={cn(
                 "-mb-px min-h-11 border-b-2 px-3 py-2 text-small font-medium transition-colors motion-reduce:transition-none",
                 i === active
-                  ? "border-accent text-foreground"
+                  ? "border-detail text-foreground"
                   : "border-transparent text-muted hover:text-foreground",
               )}
             >

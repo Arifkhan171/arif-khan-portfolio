@@ -8,6 +8,8 @@ import { loadCaseStudy } from "@/pages/loadCaseStudy";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { ErrorScreen } from "@/components/layout/ErrorScreen";
 import { NotFound } from "@/components/layout/NotFound";
+import { m } from "motion/react";
+import { useMotionPresets } from "@/lib/animations";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
@@ -34,8 +36,9 @@ const followers: Partial<Record<string, ComponentType>> = {
 
 function HomePage() {
   const { navigation } = content;
+  const { pageFade } = useMotionPresets();
   return (
-    <>
+    <m.div {...pageFade}>
       <Hero />
       {navigation.map((item) => {
         const Component = sections[item.id];
@@ -47,7 +50,7 @@ function HomePage() {
           </Fragment>
         );
       })}
-    </>
+    </m.div>
   );
 }
 
