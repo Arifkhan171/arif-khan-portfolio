@@ -1,5 +1,6 @@
 // Theme store: the one place that reads, applies and saves the theme.
 // The inline script in index.html does the first paint; keep its key and colors in sync with this file.
+// The site opens dark unless the visitor chose a theme with the toggle (the OS theme is not followed).
 export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "portfolio-theme"; // keep in sync with index.html
@@ -22,9 +23,7 @@ function getStoredTheme(): Theme | null {
   }
 }
 
-function getSystemTheme(): Theme {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+const DEFAULT_THEME: Theme = "dark"; // keep in sync with index.html
 
 /** Current theme, read from the `dark` class on <html> (already set before first paint). */
 export function getTheme(): Theme {
@@ -64,20 +63,13 @@ export function toggleTheme() {
 export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
 
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onSystemChange = () => {
-    // Only follow the system while the visitor has not chosen a theme.
-    if (getStoredTheme() === null) applyTheme(getSystemTheme(), true);
-  };
   const onStorage = (event: StorageEvent) => {
-    if (event.key === THEME_STORAGE_KEY) applyTheme(getStoredTheme() ?? getSystemTheme(), true);
+    if (event.key === THEME_STORAGE_KEY) applyTheme(getStoredTheme() ?? DEFAULT_THEME, true);
   };
-  media.addEventListener("change", onSystemChange);
   window.addEventListener("storage", onStorage);
 
   return () => {
     listeners.delete(listener);
-    media.removeEventListener("change", onSystemChange);
     window.removeEventListener("storage", onStorage);
   };
 }

@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Keep the colors and the storage key in sync with src/lib/theme.ts -->
-    <meta name="theme-color" content="#fbf8f3" />
+    <meta name="theme-color" content="#12100e" />
     <script>
       (function () {
         var root = document.documentElement;
@@ -15,13 +15,7 @@
         try {
           theme = localStorage.getItem("portfolio-theme");
         } catch (e) {}
-        if (theme !== "light" && theme !== "dark") {
-          try {
-            theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          } catch (e) {
-            theme = "light";
-          }
-        }
+        if (theme !== "light" && theme !== "dark") theme = "dark";
         root.classList.toggle("dark", theme === "dark");
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", theme === "dark" ? "#12100e" : "#fbf8f3");

@@ -42,8 +42,9 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate -mt-header overflow-hidden pt-[calc(var(--spacing-header)+2.5rem)] lg:pt-[calc(var(--spacing-header)+3rem)]"
+      className="relative isolate -mt-header overflow-hidden pt-[calc(var(--spacing-header)+1.5rem)] lg:pt-[calc(var(--spacing-header)+1rem)]"
     >
+      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10" />
       <Container>
         <m.div
           variants={heroStagger}
@@ -73,21 +74,32 @@ export function Hero() {
             </m.div>
 
             {/* Not animated: the name is the main content and a likely LCP element. */}
-            <h1 id="hero-title" className="mt-6 text-display">
-              {profile.name}
-            </h1>
+            <div className="mt-4 flex items-center gap-4 lg:gap-5">
+              {/* alt="": the name is right next to it. */}
+              <img
+                src={profile.photo.src}
+                alt=""
+                width={72}
+                height={72}
+                decoding="async"
+                className="size-14 shrink-0 rounded-full border border-border object-cover lg:size-[4.5rem]"
+              />
+              <h1 id="hero-title" className="text-display">
+                {profile.name}
+              </h1>
+            </div>
             <m.p
               variants={staggerItem}
-              className="mt-3 text-[1.125rem] leading-[1.4] font-medium text-foreground md:text-xl"
+              className="mt-3 text-body leading-[1.4] font-medium text-foreground md:text-[1.125rem]"
             >
               {profile.title}
             </m.p>
-            <m.p variants={staggerItem} className="mt-5 max-w-prose text-lead text-foreground">
+            <m.p variants={staggerItem} className="mt-4 max-w-prose text-lead text-foreground">
               {keepHyphensTogether(profile.tagline)}
             </m.p>
 
             {current && (
-              <m.p variants={staggerItem} className="mt-6 text-small text-muted">
+              <m.p variants={staggerItem} className="mt-5 text-small text-muted">
                 <span className="font-medium text-foreground">Currently:</span>{" "}
                 <span className="whitespace-nowrap">{current.role}</span>
                 <InlineSep />
@@ -101,7 +113,7 @@ export function Hero() {
 
             <m.div
               variants={staggerItem}
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3"
+              className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3"
             >
               <div className="flex w-full flex-col gap-3 min-[22.5rem]:w-auto min-[22.5rem]:flex-row">
                 <Button href="#projects" className="w-full min-[22.5rem]:w-auto">
@@ -125,7 +137,7 @@ export function Hero() {
           <m.ul
             aria-label="Key numbers"
             variants={heroStagger}
-            className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-6 lg:col-span-2 lg:row-start-2 lg:grid-cols-4 lg:gap-0"
+            className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-6 lg:mt-8 lg:pt-5 lg:col-span-2 lg:row-start-2 lg:grid-cols-4 lg:gap-0"
           >
             {profile.stats.map((stat) => {
               const project = stat.projectId ? projectById.get(stat.projectId) : undefined;
@@ -158,7 +170,7 @@ export function Hero() {
           {heroProjects.length > 0 && (
             <m.div
               variants={staggerItem}
-              className="mt-12 w-full max-w-xl rounded-lg border border-border bg-surface shadow-trace lg:col-start-2 lg:row-start-1 lg:mt-0 lg:max-w-none"
+              className="group mt-12 w-full max-w-xl rounded-lg border border-border bg-surface shadow-trace lg:col-start-2 lg:row-start-1 lg:mt-0 lg:max-w-none"
             >
               <SystemTrace projects={heroProjects} />
             </m.div>

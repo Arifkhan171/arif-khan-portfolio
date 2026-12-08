@@ -15,6 +15,12 @@ const panelId = (project: Project) => `hero-panel-${project.id}`;
  */
 export function SystemTrace({ projects }: { projects: readonly Project[] }) {
   const [active, setActive] = useState(0);
+  // The first signal waits for the draw-in; after a tab switch it starts almost at once.
+  const [switched, setSwitched] = useState(false);
+  const select = (i: number) => {
+    setActive(i);
+    setSwitched(true);
+  };
   const tabbed = projects.length > 1;
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -32,7 +38,7 @@ export function SystemTrace({ projects }: { projects: readonly Project[] }) {
     const target = next === undefined ? undefined : projects[next];
     if (target === undefined) return;
     event.preventDefault();
-    setActive(next as number);
+    select(next as number);
     document.getElementById(tabId(target))?.focus();
   };
 
@@ -54,7 +60,7 @@ export function SystemTrace({ projects }: { projects: readonly Project[] }) {
               aria-selected={i === active}
               aria-controls={panelId(project)}
               tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
+              onClick={() => select(i)}
               className={cn(
                 "-mb-px min-h-11 border-b-2 px-3 py-2 text-small font-medium transition-colors motion-reduce:transition-none",
                 i === active
@@ -67,7 +73,7 @@ export function SystemTrace({ projects }: { projects: readonly Project[] }) {
           ))}
         </div>
       )}
-      <div className={cn("grid p-5 md:p-8", tabbed && "md:pt-6")}>
+      <div className={cn("grid p-5 md:p-8 lg:p-6", tabbed && "md:pt-6 lg:pt-5")}>
         {projects.map((project, i) => (
           <div
             key={project.id}
@@ -104,7 +110,9 @@ export function SystemTrace({ projects }: { projects: readonly Project[] }) {
             <TraceSteps
               steps={project.architecture ?? []}
               animated={i === 0}
-              className="mt-5 mb-5"
+              run={i === active}
+              delay={switched ? 0.1 : 0.8}
+              className="mt-5 mb-5 lg:mt-4 lg:mb-4"
             />
             <div className="mt-auto border-t border-border pt-1">
               <a

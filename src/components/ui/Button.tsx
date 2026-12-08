@@ -10,7 +10,7 @@ type NativeButtonProps = CommonProps &
 export type ButtonProps = LinkProps | NativeButtonProps;
 
 const base =
-  "inline-flex items-center justify-center gap-2 h-11 rounded-md px-4 text-[15px] font-semibold transition-colors motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 h-11 rounded-md px-4 text-small font-medium transition-colors motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-accent-foreground hover:bg-accent-hover",

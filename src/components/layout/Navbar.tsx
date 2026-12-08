@@ -76,7 +76,7 @@ export function Navbar({ scrolled }: { scrolled: boolean }) {
             <a
               href="/#top"
               onClick={closeNow}
-              className="inline-flex h-11 items-center gap-3 rounded-md text-small font-semibold"
+              className="inline-flex h-11 items-center gap-3 rounded-md text-small font-medium"
             >
               <span
                 aria-hidden="true"
