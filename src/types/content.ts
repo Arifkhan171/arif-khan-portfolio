@@ -12,7 +12,7 @@ export type Period = {
   readonly end: YearMonth | "present";
 };
 
-/** A big number with its label, e.g. { value: "7,021", label: "text chunks indexed" }. */
+/** A big number with its label, e.g. { value: "5,825", label: "text chunks indexed" }. */
 export type Stat = {
   readonly value: string;
   readonly label: string;

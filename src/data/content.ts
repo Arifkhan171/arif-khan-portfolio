@@ -21,7 +21,7 @@ export const content = {
     title: "Agentic AI Engineer",
     tagline: "I build multi-agent LLM systems (RAG) and deep-learning models for brain MRI.",
     summary:
-      "AI Engineer at the University of Loralai, where I built a multi-agent chatbot for 10 university departments that answers in English, Urdu and Roman Urdu. Building AI systems since 2023, with a BS in Computer Science (CGPA 3.73).",
+      "AI Engineer at the University of Loralai, where I built a multi-agent chatbot for 11 university departments that answers in English, Urdu and Roman Urdu. Building AI systems since 2023, with a BS in Computer Science (CGPA 3.73).",
     about: [
       "I build AI systems for real users. At the University of Loralai I designed and built a multi-agent chatbot that answers student and staff questions in English, Urdu and Roman Urdu, and an admin dashboard that measures every answer.",
       "I started with classic machine learning in 2023, moved to deep learning, and led a team of three on NeuroAI, a brain-MRI tumor segmentation system.",
@@ -43,7 +43,7 @@ export const content = {
     },
     stats: [
       {
-        value: "7,021",
+        value: "5,825",
         label: "text chunks indexed for retrieval",
         projectId: "uoli-ai-assistant",
       },
@@ -86,7 +86,7 @@ export const content = {
       role: "AI Engineer (architect and lead developer)",
       period: { start: "2025-02", end: "present" },
       metrics: [
-        { value: "7,021", label: "text chunks indexed" },
+        { value: "5,825", label: "text chunks indexed" },
         { value: "3", label: "languages" },
         { value: "18", label: "admin dashboard pages" },
       ],
@@ -117,7 +117,6 @@ export const content = {
         "BM25",
         "Cross-Encoder",
         "RAGAS",
-        "DeepEval",
         "Docker",
       ],
       images: [
@@ -546,7 +545,7 @@ export const content = {
       highlights: [
         "Own the system architecture: a router agent that sends each question to the right specialized helper (LangChain, LangGraph, FastAPI)",
         "Designed the retrieval stack: Graph RAG with BM25 hybrid search and Cross-Encoder re-ranking on ChromaDB, with Valkey caching",
-        "Built our own tracing and an admin dashboard (latency, cost, reliability, student votes), and set up evaluation with RAGAS and DeepEval",
+        "Built our own tracing and an admin dashboard (latency, cost, reliability, student votes), and set up evaluation with RAGAS",
         "Prepare releases with Docker and work with faculty stakeholders from requirements to deployment, with biweekly updates",
       ],
       tech: [
@@ -558,7 +557,6 @@ export const content = {
         "Valkey",
         "Docker",
         "RAGAS",
-        "DeepEval",
       ],
     },
   ],
@@ -612,13 +610,13 @@ export const content = {
         "Hybrid Search (BM25 + Vector)",
         "Cross-Encoder Re-Ranking",
         "ChromaDB",
-        "Redis",
+        "Valkey (Redis)",
         "FAISS",
       ],
     },
     {
       name: "Evaluation & Observability",
-      items: ["RAGAS", "DeepEval", "LangSmith", "Hallucination Detection"],
+      items: ["RAGAS", "Custom Tracing", "LangSmith", "Hallucination Detection"],
     },
     {
       name: "Deep Learning & ML",
