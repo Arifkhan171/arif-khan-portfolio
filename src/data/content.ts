@@ -281,18 +281,15 @@ export const content = {
       tier: "featured",
       order: 3,
       summary:
-        "An autonomous LangGraph workflow that calculates GPA, parses transcripts and analyzes academic performance, with 100% compliance with HEC Pakistan grading rules.",
+        "An autonomous LangGraph workflow that calculates GPA, parses transcripts and analyzes academic performance, following the HEC Pakistan grading rules.",
       problem:
         "GPA calculation and transcript preparation were manual, slow and error-prone for university coordinators and examination staff.",
       role: "Tech Lead (team of 3)",
       period: { start: "2025-09", end: "2026-01" },
-      metrics: [
-        { value: "100%", label: "HEC formula compliance" },
-        { value: "3", label: "user roles with access control" },
-      ],
+      metrics: [{ value: "3", label: "user roles with access control" }],
       highlights: [
         "Autonomous LangGraph pipeline for GPA calculation, transcript parsing and performance analysis",
-        "Calculation logic validated against official HEC Pakistan grading rubrics",
+        "Calculation logic follows the official HEC Pakistan GPA formula",
         "Role-based access (Student, Coordinator, Controller of Examinations)",
         "QR-verified PDF transcripts with full audit logging",
       ],

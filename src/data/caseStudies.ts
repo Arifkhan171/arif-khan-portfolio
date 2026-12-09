@@ -64,7 +64,6 @@ export const caseStudies: Readonly<Record<string, CaseStudyDetails>> = {
   acadtrack: {
     status: "Completed",
     definitions: {
-      "HEC formula compliance": "GPA and grade points follow the official HEC Pakistan formula.",
       "user roles with access control":
         "Student, Coordinator and Controller of Examinations each see only their own tools.",
     },
