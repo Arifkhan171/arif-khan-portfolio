@@ -83,7 +83,7 @@ export const content = {
         "A multi-agent LLM chatbot that answers admissions, fees, department and campus questions for the University of Loralai in English, Urdu and Roman Urdu, grounded in the university's own pages, with an admin dashboard for the team that runs it.",
       problem:
         "Students and staff had to search hundreds of pages and contact several offices to find answers about admissions, schedules, fees and policies.",
-      role: "AI Engineer (architect and lead developer)",
+      role: "AI Engineer (sole architect and developer)",
       period: { start: "2025-02", end: "present" },
       metrics: [
         { value: "5,825", label: "text chunks indexed" },
@@ -209,7 +209,7 @@ export const content = {
         "Interactive 3D MRI viewer with multi-year scan history comparison",
         "XGBoost grade classifier with SHAP explainability",
         "Automated PDF clinical reports",
-        "Deployed with Docker for end-to-end inference without manual steps",
+        "Streamlit app that goes from MRI upload to PDF report in about 8 minutes, without manual steps",
       ],
       architecture: [
         "MRI upload",
@@ -219,7 +219,7 @@ export const content = {
         "XGBoost grade prediction + SHAP",
         "3D viewer and PDF report",
       ],
-      tech: ["PyTorch", "TensorFlow", "MONAI", "XGBoost", "SHAP", "FastAPI", "Streamlit", "Docker"],
+      tech: ["PyTorch", "TensorFlow", "MONAI", "XGBoost", "SHAP", "FastAPI", "Streamlit"],
       images: [
         {
           src: "/images/projects/neuroai/01-mri-viewer.webp",
@@ -284,7 +284,7 @@ export const content = {
         "An autonomous LangGraph workflow that calculates GPA, parses transcripts and analyzes academic performance, following the HEC Pakistan grading rules.",
       problem:
         "GPA calculation and transcript preparation were manual, slow and error-prone for university coordinators and examination staff.",
-      role: "Tech Lead (team of 3)",
+      role: "Solo project",
       period: { start: "2025-09", end: "2026-01" },
       metrics: [{ value: "3", label: "user roles with access control" }],
       highlights: [
@@ -310,6 +310,7 @@ export const content = {
         "SQLAlchemy",
         "PostgreSQL",
         "Streamlit",
+        "Google Drive API",
       ],
       images: [
         {
@@ -353,13 +354,13 @@ export const content = {
       tier: "other",
       order: 1,
       summary:
-        "Regression system predicting student results, with a Streamlit dashboard that flags at-risk students and explains predictions with SHAP.",
-      problem: "Teachers need to spot at-risk students early, before final results.",
+        "Regression model that predicts a student's performance score from study habits, compared across 3 algorithms, with a Streamlit app for instant predictions.",
+      problem: "Teachers want to know which study habits affect student results the most.",
       role: "Solo project",
       period: { start: "2024-01", end: "2024-10" },
-      metrics: [{ value: "98%", label: "R²", method: "20% held-out test set" }],
+      metrics: [{ value: "98%", label: "R²" }],
       highlights: [],
-      tech: ["Python", "Scikit-learn", "XGBoost", "SHAP", "Streamlit"],
+      tech: ["Python", "Pandas", "Scikit-learn", "Streamlit"],
       images: [],
       repo: { visibility: "public", url: `${GITHUB}/student-performance-predictor` },
     },
@@ -542,7 +543,7 @@ export const content = {
       highlights: [
         "Own the system architecture: a router agent that sends each question to the right specialized helper (LangChain, LangGraph, FastAPI)",
         "Designed the retrieval stack: Graph RAG with BM25 hybrid search and Cross-Encoder re-ranking on ChromaDB, with Valkey caching",
-        "Built our own tracing and an admin dashboard (latency, cost, reliability, student votes), and set up evaluation with RAGAS",
+        "Built custom tracing and an admin dashboard (latency, cost, reliability, student votes), and set up evaluation with RAGAS",
         "Prepare releases with Docker and work with faculty stakeholders from requirements to deployment, with biweekly updates",
       ],
       tech: [
@@ -621,7 +622,7 @@ export const content = {
     },
     {
       name: "Backend & MLOps",
-      items: ["Python", "FastAPI", "Docker", "GitHub Actions", "PostgreSQL", "Streamlit"],
+      items: ["Python", "FastAPI", "REST APIs", "Docker", "PostgreSQL", "Streamlit"],
     },
   ],
 } as const satisfies SiteContent;

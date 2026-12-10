@@ -23,8 +23,8 @@ export const caseStudies: Readonly<Record<string, CaseStudyDetails>> = {
         why: "Students ask with exact names, course codes and fee terms that vector search alone can miss. BM25 catches the exact words, vector search catches the meaning, and a Cross-Encoder re-ranks the combined results so only the best passages reach the model.",
       },
       {
-        title: "Our own tracing instead of LangSmith",
-        why: "Every answer passes the same steps, from the cache to the support check. Timing and logging each step ourselves lets the admin dashboard show latency, cost and failures for each step and each language.",
+        title: "Custom tracing instead of LangSmith",
+        why: "Every answer passes the same steps, from the cache to the support check. Timing and logging each step in custom code lets the admin dashboard show latency, cost and failures for each step and each language.",
       },
     ],
     improvements: [
